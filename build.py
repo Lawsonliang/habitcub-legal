@@ -23,7 +23,9 @@ def esc(s: str) -> str:
 
 def linkify(s: str) -> str:
     s = esc(s)
-    s = re.sub(r"([\w.+-]+@[\w-]+\.[\w.]+)", r'<a href="mailto:\1">\1</a>', s)
+    # 先吃掉邮箱本体（TLD 必须全是字母），再把句末的英文句点留给正文 ——
+    # 旧写法 `[\w.]+` 贪婪到把句号也吞进 href（mailto:sliang2012@163.com.），链接点不通。
+    s = re.sub(r"([\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,})", r'<a href="mailto:\1">\1</a>', s)
     return s
 
 
